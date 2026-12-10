@@ -275,7 +275,7 @@ h2{font:800 clamp(1.6rem,2.8vw,2.3rem)/1.08 var(--display);letter-spacing:-.03em
   .hero__facts{grid-template-columns:minmax(0,1fr);margin-top:36px}
   .hero__cta .bt{flex:1}
   .tape{margin:-22px -6vw}
-  .acc{flex-direction:column;height:auto;gap:8px}
+  .acc{flex-direction:column;height:auto;gap:8px;overflow-anchor:none}
   .acc__it{flex:none;height:62px;transition:height .6s var(--ease)}
   .acc__it.is-on{flex:none;height:300px}
   .acc__in{padding:18px}

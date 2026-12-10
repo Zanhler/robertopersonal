@@ -38,6 +38,21 @@
     it.addEventListener('focus', () => open(it));
   });
   acc.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') open(its[0]); });
+  // no celular a sanfona abre sozinha conforme a pessoa desce: a altura total da lista não muda
+  // (um cartão fecha enquanto o outro abre), então a faixa de cada cartão é fixa e não treme
+  const accMq = matchMedia('(max-width:760px)');
+  let accIdx = -1, accTick = false;
+  const accScroll = () => {
+    accTick = false;
+    if (!accMq.matches) { accIdx = -1; return; }
+    const r = acc.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = (innerHeight * .45 - r.top) / r.height;
+    const i = Math.max(0, Math.min(its.length - 1, Math.floor(p * its.length)));
+    if (i !== accIdx) { accIdx = i; open(its[i]); }
+  };
+  addEventListener('scroll', () => { if (!accTick) { accTick = true; requestAnimationFrame(accScroll); } }, { passive: true });
+  accScroll();
 
   // ---------- vídeo do treino: toca só quando está na tela ----------
   const vid = $('.ag__vid video');
